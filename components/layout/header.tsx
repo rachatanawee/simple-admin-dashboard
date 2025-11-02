@@ -1,4 +1,5 @@
 // components/layout/header.tsx
+"use client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Menu } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface HeaderProps {
   onToggleSidebar: () => void;
@@ -18,6 +20,13 @@ interface HeaderProps {
 }
 
 export function Header({ onToggleSidebar, isSidebarOpen, pageName }: HeaderProps) {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // TODO: Implement Supabase logout (clear cookies)
+    router.push("/login");
+  };
+
   return (
     <header className="flex h-14 items-center justify-between border-b bg-background pl-6 pr-6">
       <div className="flex items-center gap-4">
@@ -39,7 +48,7 @@ export function Header({ onToggleSidebar, isSidebarOpen, pageName }: HeaderProps
           <DropdownMenuItem>Profile</DropdownMenuItem>
           <DropdownMenuItem>Tasks</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>Log out</DropdownMenuItem>
+          <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>
